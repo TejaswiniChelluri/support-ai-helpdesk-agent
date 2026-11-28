@@ -1,0 +1,6 @@
+Flask
+requests
+python-dotenv
+scikit-learn
+gunicorn
+

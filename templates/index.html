@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SupportAI — AI-Powered Helpdesk Agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark">S</div>
+      <div class="brand-text">
+        <h1>SupportAI</h1>
+        <p>AI-Powered Helpdesk Agent</p>
+      </div>
+    </div>
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      AI Assistant Online
+    </div>
+  </header>
+
+  <div class="app-body">
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar">
+
+      <section class="panel">
+        <h2 class="panel-title">Knowledge base</h2>
+        <div class="kb-count">7 <span>FAQs indexed</span></div>
+        <ul class="category-list">
+          <li><span class="dot dot-account"></span>Account</li>
+          <li><span class="dot dot-billing"></span>Billing</li>
+          <li><span class="dot dot-tech"></span>Technical Support</li>
+          <li><span class="dot dot-shipping"></span>Shipping</li>
+        </ul>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">Conversation</h2>
+        <div class="panel-actions">
+          <button id="btn-new-conversation" class="side-btn">New conversation</button>
+          <button id="btn-view-history" class="side-btn">View history</button>
+          <button id="btn-escalate" class="side-btn side-btn-escalate">Escalate to human</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">System information</h2>
+        <dl class="system-info">
+          <dt>Matching</dt>
+          <dd>Keyword + TF-IDF</dd>
+          <dt>Response</dt>
+          <dd>OpenRouter LLM</dd>
+          <dt>Model</dt>
+          <dd>GPT-4o-mini</dd>
+        </dl>
+      </section>
+
+    </aside>
+
+    <!-- ===================== MAIN CHAT AREA ===================== -->
+    <main class="chat-area">
+
+      <div id="chat-log" class="chat-log">
+        <div class="chat-turn assistant">
+          <div class="avatar avatar-ai">S</div>
+          <div class="bubble">
+            <div class="bubble-name">SupportAI</div>
+            <div class="bubble-text">
+              Hi! I'm SupportAI, your helpdesk assistant. Ask me a question about your account, billing, technical issues, or shipping, and I'll search our knowledge base for the best answer.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="typing-indicator" class="typing-indicator hidden">
+        <div class="avatar avatar-ai">S</div>
+        <div class="bubble bubble-typing">
+          <span>SupportAI is thinking</span>
+          <span class="dot-flash"></span><span class="dot-flash"></span><span class="dot-flash"></span>
+        </div>
+      </div>
+
+      <div class="quick-questions">
+        <button class="quick-btn" data-question="How do I reset my password?">How do I reset my password?</button>
+        <button class="quick-btn" data-question="What is your refund policy?">What is your refund policy?</button>
+        <button class="quick-btn" data-question="How long does delivery take?">How long does delivery take?</button>
+      </div>
+
+      <form id="chat-form" class="chat-input-row">
+        <textarea id="chat-input" rows="1" placeholder="Ask SupportAI anything..."></textarea>
+        <button type="submit" id="send-btn" class="send-btn">Send</button>
+      </form>
+
+    </main>
+  </div>
+</div>
+
+<!-- ===================== HISTORY MODAL ===================== -->
+<div id="history-modal" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Conversation history</h3>
+      <button id="close-history" class="modal-close">&times;</button>
+    </div>
+    <div id="history-content" class="modal-body"></div>
+  </div>
+</div>
+
+<!-- ===================== ESCALATION MODAL ===================== -->
+<div id="escalation-modal" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Human support escalation</h3>
+      <button id="close-escalation" class="modal-close">&times;</button>
+    </div>
+    <div id="escalation-content" class="modal-body"></div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
