@@ -5,7 +5,7 @@
 **SupportAI – AI Helpdesk Agent**
 
 Live project demo:  https://support-ai-helpdesk-agent.onrender.com
-
+Note: Free-tier hosting may put applications to sleep after inactivity. Please allow some time for the initial startup.
 ## 2. Project Description
 
 SupportAI is a conversational customer-support application that answers
